@@ -1,0 +1,21 @@
+# Netlist: ESP32-C3 Mini + REYAX RYLR998/498 (UART) + Dual Servos
+# UART-based LoRa modules (AT-command). Pins per datasheet: VDD, NRST, RXD, TXD, GND.
+
+[POWER]
+LiPo_1S -> ESP32 JST_BATT_IN
+ESP32 3V3 -> RYLR998 VDD, Servo1 V+, Servo2 V+
+ESP32 GND -> RYLR998 GND, Servo1 GND, Servo2 GND
+
+[UART - RYLR998/498]
+ESP32 GPIO10 (TX1) -> RYLR RXD
+ESP32 GPIO9 (RX1) <- RYLR TXD
+ESP32 GPIO8 (GPIO, optional) -> RYLR NRST  (active-low reset, tie high with 100k if unused)
+
+[Servos]
+Servo 1 signal -> ESP32 GPIO2
+Servo 2 signal -> ESP32 GPIO11
+
+[Recommended]
+- Place 10 uF + 0.1 uF near RYLR VDD to GND (datasheet).
+- If using long leads or noisy servos, add 470 uF across 3V3 and GND near servo header.
+- Ensure common ground between ESP32, RYLR, and servo supply.
